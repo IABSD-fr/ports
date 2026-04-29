@@ -55,4 +55,8 @@ do-test:
 	    checkasm8 checkasm10
 	cd ${WRKBUILD} && ./checkasm8 && ./checkasm10
 
+post-extract:
+	cp ${PORTSDIR}/infrastructure/db/config.guess ${WRKSRC}
+	cp ${PORTSDIR}/infrastructure/db/config.sub ${WRKSRC}
+
 .include <bsd.port.mk>

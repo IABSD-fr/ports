@@ -1,0 +1,32 @@
+Recognize IABSD for C++ stdlib, libatomic, and system libs handling.
+
+Index: compiler/rustc_llvm/build.rs
+--- compiler/rustc_llvm/build.rs.orig
++++ compiler/rustc_llvm/build.rs
+@@ -363,6 +363,9 @@
+         || target.contains("cygwin")
+     {
+         println!("cargo:rustc-link-lib=z");
++    } else if target.contains("openbsd") || target.contains("iabsd") {
++        println!("cargo:rustc-link-lib=z");
++        println!("cargo:rustc-link-lib=execinfo");
+     } else if target.contains("netbsd") {
+         // On NetBSD/i386, gcc and g++ is built for i486 (to maximize backward compat)
+         // However, LLVM insists on using 64-bit atomics.
+@@ -485,6 +488,7 @@
+     let llvm_use_libcxx = tracked_env_var_os("LLVM_USE_LIBCXX");
+ 
+     let stdcppname = if target.contains("openbsd")
++        || target.contains("iabsd")
+         || target.contains("darwin")
+         || target.contains("freebsd")
+         || target.contains("windows-gnullvm")
+@@ -505,7 +509,7 @@
+     // atomic operations. Some BSD uses Clang as its system
+     // compiler and provides no libatomic in its base system so
+     // does not want this.
+-    if target.starts_with("riscv") && !target.contains("freebsd") && !target.contains("openbsd") {
++    if target.starts_with("riscv") && !target.contains("freebsd") && !target.contains("openbsd") && !target.contains("iabsd") {
+         println!("cargo:rustc-link-lib=atomic");
+     }
+ 

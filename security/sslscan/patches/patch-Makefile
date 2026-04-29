@@ -6,7 +6,7 @@ Index: Makefile
  # for dynamic linking
  LIBS      = -lssl -lcrypto
 -ifneq ($(OS), FreeBSD)
-+ifneq ($(OS),$(filter $(OS),OpenBSD FreeBSD))
++ifneq ($(OS),$(filter $(OS),OpenBSD IABSD FreeBSD))
  ifneq ($(findstring MINGW64,$(OS)),MINGW64)
  	LIBS += -ldl
  else
@@ -14,7 +14,7 @@ Index: Makefile
  # Don't enable some hardening flags on OS X because it uses an old version of Clang
  ifneq ($(OS), Darwin)
  ifneq ($(OS), SunOS)
-+ifneq ($(OS), OpenBSD)
++ifneq ($(OS),$(filter $(OS),OpenBSD IABSD))
  ifneq ($(findstring CYGWIN,$(OS)),CYGWIN)
  ifneq ($(findstring MINGW64,$(OS)),MINGW64)
  	LDFLAGS += -pie -z relro -z now
@@ -31,7 +31,7 @@ Index: Makefile
  LIBS         = -lssl -lcrypto -lz -lpthread
  endif
 -ifneq ($(OS), FreeBSD)
-+ifneq ($(OS),$(filter $(OS),OpenBSD FreeBSD))
++ifneq ($(OS),$(filter $(OS),OpenBSD IABSD FreeBSD))
  ifneq ($(findstring CYGWIN,$(OS)),CYGWIN)
  	LIBS += -ldl
  endif
@@ -39,11 +39,11 @@ Index: Makefile
  	rm -f $(DESTDIR)$(BINDIR)/sslscan
  	rm -f $(DESTDIR)$(MAN1DIR)/sslscan.1
  
-+ifneq ($(OS), OpenBSD)
++ifneq ($(OS),$(filter $(OS),OpenBSD IABSD))
  .openssl.is.fresh: opensslpull
  	@true
  
-@@ -152,9 +155,15 @@ opensslpull:
+@@ -152,9 +155,19 @@ opensslpull:
  	else \
  		git clone --depth 1 -b $$upstream https://github.com/openssl/openssl ./openssl && cd ./openssl && touch ../.openssl.is.fresh ; \
  	fi
@@ -52,6 +52,10 @@ Index: Makefile
 +CONF_FLAGS=
 +ifeq ($(ARCH),$(filter $(ARCH),armv7 sparc64))
 +	CONF_FLAGS += no-asm
++endif
++ifneq ($(OS),$(filter $(OS),OpenBSD IABSD))
++else
++	CONF_FLAGS += no-devcryptoeng
 +endif
 +
  openssl/Makefile: .openssl.is.fresh
