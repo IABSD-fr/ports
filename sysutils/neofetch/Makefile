@@ -4,7 +4,7 @@ CATEGORIES =	sysutils misc
 GH_ACCOUNT =	dylanaraps
 GH_PROJECT =	neofetch
 GH_TAGNAME =	7.1.0
-REVISION =	0
+REVISION =	1
 
 # MIT
 PERMIT_PACKAGE =	Yes

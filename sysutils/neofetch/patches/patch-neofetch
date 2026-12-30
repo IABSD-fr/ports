@@ -3,9 +3,30 @@ From https://github.com/dylanaraps/neofetch/pull/1494
 Index: neofetch
 --- neofetch.orig
 +++ neofetch
-@@ -2196,8 +2196,7 @@ get_cpu() {
+@@ -1056,7 +1056,7 @@ get_distro() {
+                 esac
+ 
+             # Display whether using '-current' or '-release' on OpenBSD.
+-            elif [[ $kernel_name = OpenBSD ]] ; then
++            elif [[ $kernel_name = OpenBSD || $kernel_name = IABSD ]] ; then
+                 read -ra kernel_info <<< "$(sysctl -n kern.version)"
+                 distro=${kernel_info[*]:0:2}
+ 
+@@ -1789,7 +1789,7 @@ get_wm() {
+     ((wm_run == 1)) && return
+ 
+     case $kernel_name in
+-        *OpenBSD*) ps_flags=(x -c) ;;
++        *OpenBSD* | *IABSD*) ps_flags=(x -c) ;;
+         *)         ps_flags=(-e) ;;
+     esac
+ 
+@@ -2194,10 +2194,9 @@ get_cpu() {
+                     deg="$(sysctl -n dev.cpu.0.temperature)"
+                     deg="${deg/C}"
                  ;;
-                 "OpenBSD"* | "Bitrig"*)
+-                "OpenBSD"* | "Bitrig"*)
++                "OpenBSD"* | "Bitrig"* | "IABSD"*)
                      deg="$(sysctl hw.sensors | \
 -                           awk -F '=| degC' '/lm0.temp|cpu0.temp/ {print $2; exit}')"
 -                    deg="${deg/00/0}"
@@ -22,3 +43,37 @@ Index: neofetch
                      gpu="${gpu/OpenGL renderer string: }"
                  ;;
              esac
+@@ -2588,13 +2587,13 @@ get_memory() {
+                     mem_free="${mem_free/M Free}"
+                 ;;
+ 
+-                "OpenBSD"*) ;;
++                "OpenBSD"* | "IABSD"*) ;;
+                 *) mem_free="$(($(vmstat | awk 'END {printf $5}') / 1024))" ;;
+             esac
+ 
+             # Mem used.
+             case $kernel_name in
+-                "OpenBSD"*)
++                "OpenBSD"* | "IABSD"*)
+                     mem_used="$(vmstat | awk 'END {printf $3}')"
+                     mem_used="${mem_used/M}"
+                 ;;
+@@ -3644,7 +3643,7 @@ get_battery() {
+                     battery="${battery/\.*/%}"
+                 ;;
+ 
+-                "OpenBSD"* | "Bitrig"*)
++                "OpenBSD"* | "Bitrig"* | "IABSD"*)
+                     battery0full="$(sysctl -n   hw.sensors.acpibat0.watthour0\
+                                                 hw.sensors.acpibat0.amphour0)"
+                     battery0full="${battery0full%% *}"
+@@ -8387,7 +8386,7 @@ ${c1}      _____
+ EOF
+         ;;
+ 
+-        "OpenBSD"*)
++        "OpenBSD"* | "IABSD"*)
+             set_colors 3 7 6 1 8
+             read -rd '' ascii_data <<'EOF'
+ ${c3}                                     _
