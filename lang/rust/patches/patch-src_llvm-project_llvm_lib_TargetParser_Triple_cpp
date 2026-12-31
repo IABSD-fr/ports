@@ -1,9 +1,9 @@
-Add IABSD target mapping to OpenBSD.
+Add IABSD target mapping to OpenBSD and parse its release version.
 
 Index: src/llvm-project/llvm/lib/TargetParser/Triple.cpp
 --- src/llvm-project/llvm/lib/TargetParser/Triple.cpp.orig
 +++ src/llvm-project/llvm/lib/TargetParser/Triple.cpp
-@@ -719,6 +719,7 @@
+@@ -719,7 +719,8 @@
        .StartsWith("macos", Triple::MacOSX)
        .StartsWith("managarm", Triple::Managarm)
        .StartsWith("netbsd", Triple::NetBSD)
@@ -12,3 +12,11 @@ Index: src/llvm-project/llvm/lib/TargetParser/Triple.cpp
        .StartsWith("solaris", Triple::Solaris)
        .StartsWith("uefi", Triple::UEFI)
        .StartsWith("win32", Triple::Win32)
+@@ -1474,5 +1475,7 @@ VersionTuple Triple::getOSVersion() const {
+     OSName = OSName.substr(OSTypeName.size());
+   else if (getOS() == MacOSX)
+     OSName.consume_front("macos");
++  else if (getOS() == OpenBSD)
++    OSName.consume_front("iabsd");
+   else if (OSName.starts_with("visionos"))
+     OSName.consume_front("visionos");

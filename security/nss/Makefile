@@ -88,7 +88,7 @@ OBJ64=			_64
 
 pre-configure:
 	cp ${WRKDIST}/nss/coreconf/OpenBSD.mk ${WRKDIST}/nss/coreconf/IABSD.mk
-	touch ${WRKDIST}/nss/coreconf/IABSD0.1.mk
+	touch ${WRKDIST}/nss/coreconf/IABSD`uname -r`.mk
 	sed -i 's/TARGET_OSES = /TARGET_OSES = IABSD /' ${WRKDIST}/nss/coreconf/config.mk
 
 .include <bsd.port.mk>
