@@ -1,4 +1,4 @@
-Fix an OpenBSD test failure caused by assuming that rewriting an mmap(2) input
+Fix an OpenBSD and IABSD test failure caused by assuming that rewriting an mmap(2) input
 must produce exit status 54.
 
 Index: tests/cli/test-lz4-multithread.sh
@@ -9,7 +9,7 @@ Index: tests/cli/test-lz4-multithread.sh
  # except on macOS, where a private mapping keeps the content as opened : then the output is valid
  compressModified "" rewriteStart
 -if [ $MMAP = 1 ] && [ "$(uname)" != Darwin ]; then
-+if [ $MMAP = 1 ] && [ "$(uname)" != Darwin ] && [ "$(uname)" != OpenBSD ]; then
++if [ $MMAP = 1 ] && [ "$(uname)" != Darwin ] && [ "$(uname)" != OpenBSD ] && [ "$(uname)" != IABSD ]; then
      test $rc = 54
      grep -q "output removed" $FPREFIX.err
      test ! -e $FPREFIX.fifo

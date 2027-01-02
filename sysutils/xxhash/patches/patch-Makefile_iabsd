@@ -1,9 +1,9 @@
-Add IABSD to recognized OS list for POSIX build.
+Recognize IABSD as a POSIX platform and use the BSD manual-page directory.
 
 Index: Makefile
 --- Makefile.orig
 +++ Makefile
-@@ -539,7 +539,7 @@
+@@ -595,7 +595,7 @@
  # =========================================================
  # make install is validated only for the following targets
  # =========================================================
@@ -12,12 +12,12 @@ Index: Makefile
 
  DESTDIR     ?=
  # directory variables: GNU conventions prefer lowercase
-@@ -565,7 +565,7 @@
+@@ -621,7 +621,7 @@
  PKGCONFIGDIR ?= $(LIBDIR)/pkgconfig
  endif
 
--ifneq (,$(filter $(UNAME),OpenBSD FreeBSD NetBSD DragonFly SunOS))
-+ifneq (,$(filter $(UNAME),IABSD OpenBSD FreeBSD NetBSD DragonFly SunOS))
+-ifneq (,$(filter $(UNAME),OpenBSD NetBSD DragonFly SunOS))
++ifneq (,$(filter $(UNAME),IABSD OpenBSD NetBSD DragonFly SunOS))
  MANDIR  ?= $(PREFIX)/man/man1
  else
  MANDIR  ?= $(man1dir)
